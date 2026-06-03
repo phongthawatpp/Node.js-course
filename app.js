@@ -3,7 +3,7 @@ const chalk = require('chalk');
 const debug = require('debug')('app');
 const morgan = require('morgan');
 const path = require('path');
-const products = require('./data/products.json');
+const products = require('./data/product.json');
 const productRouter = express.Router();
 
 const app = express();
@@ -16,9 +16,9 @@ app.set("views", path.join(__dirname, "src", "views"));
 app.set("view engine", "ejs");
 
 app.get('/products', (req, res) => {
-    res.render('products', 
-        products    
-    );
+    res.render('products', {
+        products: products.products
+    });
 });
 
 app.use("/products", productRouter);

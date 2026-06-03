@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><%= title %></title>
-  <style>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title><%= title %></title>
+        <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: sans-serif; background: #f9f9f9; }
 
@@ -59,36 +59,36 @@
     }
     .empty { color: #888; font-size: 14px; }
   </style>
-</head>
-<body>
+    </head>
+    <body>
 
-  <!-- Navbar -->
-  <nav>
-    <a href="/" class="brand">MyApp</a>
-    <ul>
-      <li><a href="/" class="active">Home</a></li>
-      <li><a href="/customers">Customers</a></li>
-      <li><a href="/products">Products</a></li>
-      <li><a href="/about">About</a></li>
-    </ul>
-    <span class="user">👤 <%= username %></span>
-  </nav>
+        <!-- Navbar -->
+        <nav>
+            <a href="/" class="brand">MyApp</a>
+            <ul>
+                <li><a href="/" class="active">Home</a></li>
+                <li><a href="/customers">Customers</a></li>
+                <li><a href="/products">Products</a></li>
+                <li><a href="/about">About</a></li>
+            </ul>
+            <span class="user">👤 <%= username %></span>
+        </nav>
 
-  <!-- Page content -->
-  <div class="container">
-    <h1>Hi, <%= username %>!</h1>
+        <!-- Page content -->
+        <div class="container">
+            <h1>Hi, <%= username %>!</h1>
 
-    <h2>Customer list</h2>
-    <ul class="customers">
-      <% customers.forEach((customer) => { %>
-        <li><%= customer %></li>
-      <% }) %>
-    </ul>
+            <h2>Customer list</h2>
+            <ul class="customers">
+                <% customers.forEach((customer) => { %>
+                <li><%= customer %></li>
+                <% }) %>
+            </ul>
 
-    <% if (customers.length === 0) { %>
-      <p class="empty">No customers found.</p>
-    <% } %>
-  </div>
+            <% if (customers.length === 0) { %>
+            <p class="empty">No customers found.</p>
+            <% } %>
+        </div>
 
-</body>
+    </body>
 </html>
