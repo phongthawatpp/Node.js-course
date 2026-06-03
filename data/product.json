@@ -1,0 +1,40 @@
+{
+    "products": [
+        {
+            "name": "Laptop",
+            "category": "Electronics",
+            "price": 999,
+            "stock": 5
+        },
+        {
+            "name": "Headphones",
+            "category": "Electronics",
+            "price": 49,
+            "stock": 30
+        },
+        {
+            "name": "Desk Chair",
+            "category": "Furniture",
+            "price": 199,
+            "stock": 8
+        },
+        {
+            "name": "Notebook",
+            "category": "Stationery",
+            "price": 4,
+            "stock": 100
+        },
+        {
+            "name": "Monitor",
+            "category": "Electronics",
+            "price": 349,
+            "stock": 3
+        },
+        {
+            "name": "Keyboard",
+            "category": "Electronics",
+            "price": 79,
+            "stock": 20
+        }
+    ]
+}

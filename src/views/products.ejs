@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Products</title>
+        <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: sans-serif; background: #f9f9f9; }
+
+    /* ── Navbar ── */
+    nav {
+      background: #2c3e50;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+    nav .brand { color: #fff; font-size: 18px; font-weight: 600; text-decoration: none; }
+    nav ul { list-style: none; display: flex; gap: 8px; }
+    nav ul li a {
+      color: #cdd6e0; text-decoration: none;
+      padding: 6px 14px; border-radius: 6px; font-size: 14px;
+    }
+    nav ul li a:hover, nav ul li a.active {
+      background: rgba(255,255,255,0.12); color: #fff;
+    }
+    nav .user { color: #cdd6e0; font-size: 13px; }
+
+    /* ── Layout ── */
+    .container { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+    .page-header {
+      display: flex; align-items: center;
+      justify-content: space-between; margin-bottom: 24px;
+    }
+    h1 { color: #333; font-size: 22px; }
+
+    /* ── Product grid ── */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .product-card {
+      background: #fff;
+      border: 1px solid #e5e5e5;
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .product-card .name { font-size: 15px; font-weight: 600; color: #222; }
+    .product-card .category {
+      font-size: 12px; color: #2c3e50;
+      background: #eaf0f7; padding: 2px 8px;
+      border-radius: 20px; display: inline-block;
+    }
+    .product-card .price { font-size: 18px; font-weight: 700; color: #2c3e50; }
+    .product-card .stock { font-size: 12px; color: #888; }
+    .product-card .stock.low { color: #e74c3c; }
+    .btn {
+      margin-top: auto; padding: 8px 0; border-radius: 6px;
+      border: none; background: #2c3e50; color: #fff;
+      font-size: 13px; cursor: pointer; text-align: center;
+    }
+    .btn:hover { background: #3d5166; }
+
+    /* ── Empty state ── */
+    .empty { text-align: center; padding: 60px 0; color: #aaa; font-size: 15px; }
+  </style>
+    </head>
+    <body>
+
+        <!-- Navbar -->
+        <nav>
+            <a href="/" class="brand">MyApp</a>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/products" class="active">Products</a></li>
+                <li><a href="/customers">Customers</a></li>
+                <li><a href="/about">About</a></li>
+            </ul>
+        <!-- <span class="user">👤 <%= username %></span>-->
+        </nav>
+
+        <!-- Content -->
+        <div class="container">
+            <div class="page-header">
+                <h1>Products <span
+                        style="font-size:14px;color:#888;font-weight:400">(<%=
+                        products.length %> items)</span></h1>
+            </div>
+
+            <% if (products.length === 0) { %>
+            <div class="empty">No products available.</div>
+            <% } else { %>
+            <div class="product-grid">
+                <% products.forEach((p) => { %>
+                <div class="product-card">
+                    <span class="category"><%= p.category %></span>
+                    <p class="name"><%= p.name %></p>
+                    <p class="price">$<%= p.price %></p>
+                    <p class="stock <%= p.stock < 10 ? 'low' : '' %>">
+                        Stock: <%= p.stock %> <%= p.stock < 10 ? '⚠ Low' : '' %>
+                    </p>
+                    <button class="btn">Add to cart</button>
+                </div>
+                <% }) %>
+            </div>
+            <% } %>
+        </div>
+
+    </body>
+</html>
